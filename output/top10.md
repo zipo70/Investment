@@ -1,20 +1,20 @@
-# Top 10 — 2026-12-03 05:35 UTC
+# Top 10 — 2026-12-04 06:20 UTC
 
-Univers: 79 · data-fejl: 1 · uden optrend: 30 · shortlist: 10
+Univers: 79 · data-fejl: 1 · uden optrend: 29 · shortlist: 10
 
 Model A · næste rebalancering: 2027-01-21 · i dag rebalanceringsdag: False
 
 | # | Ticker | Navn | Model A | Momentum 6-1 | Komposit (info) | GEICO | Kurs | Stop −15 % | Regnskab |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | GMAB.CO | Genmab A/S | KØB | 129.5% | 67.2 | 46.8 | 3948.0 | 3355.8 (-15.0%) | 2027-02-10 |
-| 2 | MA | Mastercard Incorporated | KØB | 40.0% | 83.4 | 46.2 | 672.19 | 571.36 (-15.0%) | 2027-01-28 |
-| 3 | V | Visa Inc. | KØB | 36.5% | 85.2 | 51.4 | 433.11 | 368.14 (-15.0%) | 2027-01-26 |
-| 4 | SAP.DE | SAP SE                        I | KØB | 33.1% | 66.4 | 78.9 | 189.78 | 161.31 (-15.0%) | 2027-01-28 |
-| 5 | MAERSK-B.CO | A.P. Møller - Mærsk B A/S | KØB | 29.9% | 52.6 | 68.3 | 20400.0 | 17340.0 (-15.0%) | 2027-02-11 |
-| 6 | COLO-B.CO | Coloplast B A/S | HOLD | 25.5% | 51.6 | 73.8 | 501.0 | 425.85 (-15.0%) | 2027-02-09 |
-| 7 | KO | Coca-Cola Company (The) | HOLD | 23.2% | 72.0 | 59.2 | 94.58 | 80.39 (-15.0%) | 2027-02-09 |
-| 8 | PFE | Pfizer, Inc. | HOLD | 23.2% | 45.6 | 49.1 | 28.61 | 24.32 (-15.0%) | 2027-02-02 |
-| 9 | JNJ | Johnson & Johnson | HOLD | 21.8% | 55.1 | 48.1 | 267.53 | 227.4 (-15.0%) | 2027-01-26 |
-| 10 | SHEL.L | SHELL PLC ORD EUR0.07 | HOLD | 21.5% | 67.5 | 66.6 | 3738.0 | 3177.3 (-15.0%) | 2027-02-04 |
+| 1 | GMAB.CO | Genmab A/S | KØB | 130.9% | 67.2 | 46.7 | 4051.0 | 3443.35 (-15.0%) | 2027-02-10 |
+| 2 | MA | Mastercard Incorporated | KØB | 34.8% | 83.4 | 46.4 | 666.83 | 566.81 (-15.0%) | 2027-01-28 |
+| 3 | SAP.DE | SAP SE                        I | KØB | 33.6% | 66.4 | 79.1 | 189.08 | 160.72 (-15.0%) | 2027-01-28 |
+| 4 | V | Visa Inc. | KØB | 31.6% | 85.2 | 51.6 | 430.33 | 365.78 (-15.0%) | 2027-01-26 |
+| 5 | MAERSK-B.CO | A.P. Møller - Mærsk B A/S | KØB | 30.8% | 52.5 | 67.7 | 21120.0 | 17952.0 (-15.0%) | 2027-02-11 |
+| 6 | COLO-B.CO | Coloplast B A/S | HOLD | 28.2% | 51.6 | 73.9 | 490.4 | 416.84 (-15.0%) | 2027-02-09 |
+| 7 | KO | Coca-Cola Company (The) | HOLD | 24.9% | 72.0 | 59.1 | 94.85 | 80.62 (-15.0%) | 2027-02-09 |
+| 8 | EQNR.OL | EQUINOR | HOLD | 23.1% | 56.9 | 77.3 | 402.2 | 341.87 (-15.0%) | 2027-02-02 |
+| 9 | MSFT | Microsoft Corporation | HOLD | 21.9% | 70.6 | 57.3 | 467.11 | 397.04 (-15.0%) | 2027-01-27 |
+| 10 | CVX | Chevron Corporation | HOLD | 20.6% | 75.0 | 68.0 | 212.33 | 180.48 (-15.0%) | 2027-01-29 |
 
 Research-værktøj, ikke finansiel rådgivning.
