@@ -1,20 +1,20 @@
-# Top 10 — 2026-12-09 19:26 UTC
+# Top 10 — 2026-12-10 21:20 UTC
 
-Univers: 79 · data-fejl: 1 · uden optrend: 29 · shortlist: 10
+Univers: 79 · data-fejl: 1 · uden optrend: 31 · shortlist: 10
 
 Model A · næste rebalancering: 2027-01-21 · i dag rebalanceringsdag: False
 
 | # | Ticker | Navn | Model A | Momentum 6-1 | Komposit (info) | GEICO | Kurs | Stop −15 % | Regnskab |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | GMAB.CO | Genmab A/S | KØB | 130.1% | 59.7 | 48.0 | 3934.0 | 3343.9 (-15.0%) | 2027-02-10 |
-| 2 | SAP.DE | SAP SE                        I | KØB | 46.9% | 68.5 | 78.4 | 193.22 | 164.24 (-15.0%) | 2027-01-28 |
-| 3 | MSFT | Microsoft Corporation | KØB | 37.5% | 72.9 | 57.9 | 454.41 | 386.25 (-15.0%) | 2027-01-27 |
-| 4 | MA | Mastercard Incorporated | KØB | 34.5% | 84.8 | 46.2 | 675.4 | 574.09 (-15.0%) | 2027-01-28 |
-| 5 | V | Visa Inc. | KØB | 31.0% | 86.6 | 51.1 | 438.34 | 372.59 (-15.0%) | 2027-01-26 |
-| 6 | IBN | ICICI Bank Limited | HOLD | 29.8% | 85.6 | 53.1 | 37.68 | 32.03 (-15.0%) | 2027-01-14 |
-| 7 | COLO-B.CO | Coloplast B A/S | HOLD | 28.7% | 51.6 | 73.8 | 491.6 | 417.86 (-15.0%) | 2027-02-09 |
-| 8 | DIS | Walt Disney Company (The) | HOLD | 21.7% | 77.5 | 52.8 | 132.37 | 112.51 (-15.0%) | 2027-02-01 |
-| 9 | MAERSK-B.CO | A.P. Møller - Mærsk B A/S | HOLD | 21.2% | 50.3 | 66.8 | 21950.0 | 18657.5 (-15.0%) | 2027-02-11 |
-| 10 | AAPL | Apple Inc. | HOLD | 20.4% | 69.5 | 49.0 | 348.61 | 296.31 (-15.0%) | 2027-01-28 |
+| 1 | GMAB.CO | Genmab A/S | KØB | 117.4% | 59.7 | 47.8 | 3960.0 | 3366.0 (-15.0%) | 2027-02-10 |
+| 2 | SAP.DE | SAP SE                        I | KØB | 49.4% | 68.6 | 79.3 | 186.6 | 158.61 (-15.0%) | 2027-01-28 |
+| 3 | MA | Mastercard Incorporated | KØB | 35.9% | 83.4 | 46.8 | 663.34 | 563.84 (-15.0%) | 2027-01-28 |
+| 4 | V | Visa Inc. | KØB | 33.1% | 85.2 | 51.7 | 430.51 | 365.93 (-15.0%) | 2027-01-26 |
+| 5 | COLO-B.CO | Coloplast B A/S | KØB | 31.9% | 51.6 | 74.2 | 474.0 | 402.9 (-15.0%) | 2027-02-09 |
+| 6 | IBN | ICICI Bank Limited | HOLD | 28.1% | 85.8 | 54.1 | 37.03 | 31.48 (-15.0%) | 2027-01-14 |
+| 7 | MAERSK-B.CO | A.P. Møller - Mærsk B A/S | HOLD | 26.1% | 50.4 | 67.5 | 21360.0 | 18156.0 (-15.0%) | 2027-02-11 |
+| 8 | EQNR.OL | EQUINOR | HOLD | 23.6% | 54.8 | 78.0 | 388.8 | 330.48 (-15.0%) | 2027-02-02 |
+| 9 | DIS | Walt Disney Company (The) | HOLD | 19.7% | 76.1 | 52.8 | 132.41 | 112.55 (-15.0%) | 2027-02-01 |
+| 10 | SHEL.L | SHELL PLC ORD EUR0.07 | HOLD | 19.6% | 68.7 | 66.4 | 3778.0 | 3211.3 (-15.0%) | 2027-02-04 |
 
 Research-værktøj, ikke finansiel rådgivning.
