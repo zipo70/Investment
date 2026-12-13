@@ -45,12 +45,12 @@ jobs:
             for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
           fi
 
-      - name: Start første keepalive med det samme
+      - name: Start eksekveringen med det samme (login-on-demand)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run saxo_keepalive.yml -R "${{ github.repository }}" || true
+        run: gh workflow run trading_execution.yml -R "${{ github.repository }}"
 
       - name: Færdig
         run: |
           echo "Token hentet og gemt som det krypterede secret SAXO_TOKENS_JSON."
-          echo "Kill switch fjernet; keepalive holder nu tokenet i live automatisk."
+          echo "Kill switch fjernet (hvis den var aktiv); eksekveringen er startet."

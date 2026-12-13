@@ -213,6 +213,45 @@ strategien tjener penge — det kræver mange handler over flere
 markedsfaser. Til det formål er backtesten (`run_backtest.py`) det
 bedre værktøj, og selv den er historik, ikke en garanti.
 
+## Login-on-demand (dec. 2026)
+
+**Hvorfor:** Agenten stod stille fra 26. okt. 2026. Keepalive-workflowet
+skulle forny SIM-tokenet hvert 20. minut, fordi refresh-tokenet kun lever
+ca. 1 time — men GitHubs planlagte kørsler kan forsinkes over en time. Én
+forsinkelse, og tokenet var dødt (HTTP 401), hvorefter kill switch blev
+aktiveret. Model A handler kun på rebalanceringsdage (ca. hver 3. måned),
+og stop-loss ligger allerede som ordre hos Saxo, så vi behøver ikke være
+logget ind døgnet rundt.
+
+**Sådan virker det nu, set fra telefonen:**
+
+1. `signal_job` kører hverdage 06:15 UTC. Kun på rebalanceringsdage
+   skrives der signaler.
+2. `trading_execution` kører hverdage 06:45 UTC.
+   - Ingen friske signaler (de fleste dage): afslutter stille, ingen
+     Saxo-kald, ingen besked.
+   - Signaler + gyldigt login: handler som før (dry-run er stadig standard).
+   - Signaler + udløbet login: du får **én besked pr. døgn** med de
+     ventende handler og et færdigt login-link. Ingen kill switch.
+3. Tryk på linket, log ind hos Saxo i Safari. Siden viser bagefter en fejl
+   ("kan ikke åbne siden") — det er forventet.
+4. Kopiér **hele adressen** fra adresselinjen.
+5. GitHub-appen -> Actions -> "Saxo — første-gangs autorisation" -> Run
+   workflow -> indsæt adressen. Gør det inden for ca. 1 minut efter login
+   (koden udløber hurtigt).
+6. Workflowet gemmer det nye token og **starter selv eksekveringen**.
+
+**Vigtigt:** Signaler forældes efter `SAXO_SIGNAL_MAX_AGE_HOURS` (standard
+36 timer). Log ind inden da, ellers afvises signalerne, og handlerne
+venter til næste rebalancering (eller kør `signal_job` manuelt med
+`MODEL_A_FORCE_REBALANCE=1`).
+
+**Kill switch** aktiveres ikke længere automatisk af et udløbet login. Den
+er nu dit manuelle nødstop: opret `trading/state/KILL_SWITCH` (eller sæt
+`SAXO_KILL_SWITCH=1`) for at stoppe al eksekvering.
+
+`saxo_keepalive.yml` findes stadig, men kun til manuel kørsel.
+
 ## Ét sidste, vigtigt punkt: repo-synlighed
 
 `trading/state/trading.db` forventes committet til git (se

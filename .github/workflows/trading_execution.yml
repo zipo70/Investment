@@ -1,8 +1,12 @@
 name: Saxo-eksekvering (Lag 3)
 
 on:
-  # schedule:
-  #   - cron: "*/15 7-21 * * 1-5"   # slå til når du selv er tilfreds med testresultaterne
+  # Login-on-demand (dec. 2026): dagligt på hverdage, 30 min efter
+  # signal_job (06:15 UTC). Ufarligt: uden friske signaler afslutter
+  # kørslen uden Saxo-kald. Med signaler men uden login sendes ét
+  # login-link pr. døgn. Dry-run er stadig standard (vars.SAXO_DRY_RUN).
+  schedule:
+    - cron: "45 6 * * 1-5"
   workflow_dispatch:
     inputs:
       live:
@@ -12,6 +16,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: trading-state   # aldrig to kørsler der committer trading.db samtidig
+  cancel-in-progress: false
 
 jobs:
   execute:
@@ -56,4 +64,4 @@ jobs:
           [ -f trading/state/KILL_SWITCH ] && git add trading/state/KILL_SWITCH || true
           git diff --cached --quiet && echo "Ingen ændringer at committe." || \
             git commit -m "trading_execution: opdater tilstand [skip ci]"
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

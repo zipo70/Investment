@@ -11,14 +11,16 @@ Køres enten:
     se SAXO_INTEGRATION.md, "Hosting", for hvornår det giver mening at
     opgradere hertil.
 
-Rækkefølge, hver kørsel:
-  1. Stop straks hvis kill-switchen allerede er aktiv (billigt tjek FØR
-     vi overhovedet bruger tid på Saxo-kald).
-  2. Hent et gyldigt access-token (oauth.get_valid_access_token() —
-     stopper agenten selv + notificerer ved fejl, se oauth.py).
-  3. Synkronisér lokale ordrer/positioner fra Saxo (monitor.poll_once).
-  4. Hent alle 'pending' signaler (db.get_pending_signals) — skrevet af
-     Lag 1 (signal_job.py).
+Rækkefølge, hver kørsel (login-on-demand, dec. 2026):
+  1. Stop straks hvis kill-switchen allerede er aktiv.
+  2. Find friske 'pending' signaler (db.get_pending_signals) — UDEN
+     Saxo-kald. Ingen friske signaler -> afslut stille (de fleste dage;
+     model A skriver kun signaler på rebalanceringsdage).
+  3. Hent et gyldigt access-token. Er der intet (login udløbet), sendes
+     højst én notifikation pr. døgn med et færdigt login-link, og kørslen
+     afsluttes UDEN kill switch. Efter login starter
+     saxo_bootstrap_authorize.yml denne cyklus igen automatisk.
+  4. Synkronisér lokale ordrer/positioner fra Saxo (monitor.poll_once).
   5. For hvert signal: byg en Portfolio ud fra de friskt synkroniserede
      positioner, kald decision.decide() (REN, ingen netværk), og
      eksekvér et evt. resultat via order_executor.execute_order() (som
@@ -83,12 +85,78 @@ def build_portfolio(positions_rows: dict, capital: dict) -> Portfolio:
     return Portfolio(cash=capital["cash"], total_value=capital["total_value"], positions=positions)
 
 
+LOGIN_NOTICE_KEY = "login_notice_sent_at"
+LOGIN_NOTICE_INTERVAL_HOURS = 24
+
+
+def build_login_message(pending, auth_url: str) -> str:
+    """Tekst til notifikationen, når der er handler klar men intet login.
+    Netværksfri."""
+    lines = [f"{r['direction']} {r['ticker']}" for r in pending if r["direction"] == "KØB"]
+    n_sell = sum(1 for r in pending if r["direction"] == "SÆLG")
+    if n_sell:
+        lines.append(f"+ {n_sell} SÆLG-signal(er) (kun relevante for aktier du ejer)")
+    return (
+        "Model A har handler klar, men Saxo-login er udløbet.\n\n"
+        + "\n".join(lines)
+        + "\n\n1) Åbn linket og log ind:\n" + auth_url
+        + "\n2) Kopiér HELE adressen fra Safari (siden viser en fejl — det er forventet)."
+        + "\n3) GitHub-appen -> Actions -> 'Saxo — første-gangs autorisation' -> Run workflow -> indsæt adressen."
+        + "\nEksekveringen starter derefter automatisk. Gør det inden for ca. 1 minut efter login."
+    )
+
+
+def maybe_request_login(conn, pending, now=None) -> bool:
+    """Sender login-anmodning, men højst én pr. LOGIN_NOTICE_INTERVAL_HOURS.
+    Returnerer True hvis der blev sendt en."""
+    now = now or datetime.datetime.utcnow()
+    last = db.get_state(conn, LOGIN_NOTICE_KEY)
+    if last:
+        try:
+            age_h = (now - datetime.datetime.fromisoformat(last)).total_seconds() / 3600.0
+            if age_h < LOGIN_NOTICE_INTERVAL_HOURS:
+                _report(f"Login-anmodning allerede sendt for {age_h:.1f} timer siden — venter.")
+                return False
+        except ValueError:
+            pass
+    try:
+        auth_url, _ = oauth.build_authorization_url()
+    except oauth.OAuthError as e:
+        auth_url = f"(kunne ikke bygge link: {e} — kør workflowet manuelt)"
+    notify_order_activity("Log ind for at gennemføre handler", build_login_message(pending, auth_url))
+    db.set_state(conn, LOGIN_NOTICE_KEY, now.isoformat())
+    db.log_activity(conn, "login_requested", f"{len(pending)} friske signaler venter på login")
+    return True
+
+
 def run_once():
     if guardrails.kill_switch_active():
         _report("Kill switch er aktiv — afbryder uden at foretage mig noget.")
         return
 
-    access_token = oauth.get_valid_access_token()  # rejser + stopper selv ved fejl
+    # Trin 2: er der overhovedet noget at handle? (ingen Saxo-kald)
+    max_age = float(os.environ.get("SAXO_SIGNAL_MAX_AGE_HOURS", "36") or 36)
+    with db.connect() as conn:
+        pending, stale = split_fresh_signals(
+            db.get_pending_signals(conn), datetime.datetime.utcnow(), max_age)
+        for r in stale:
+            db.mark_signal(conn, r["external_reference"], "rejected",
+                           reject_reason=f"Forældet (ældre end {max_age:.0f} timer) — ikke handlet")
+        if stale:
+            _report(f"{len(stale)} forældede signaler afvist (ældre end {max_age:.0f} timer).")
+        if not pending:
+            _report("Ingen friske ventende signaler — intet at gøre, ingen Saxo-kald.")
+            return
+
+        # Trin 3: login-on-demand
+        try:
+            access_token = oauth.get_valid_access_token()
+        except oauth.LoginRequired as e:
+            _report(f"{len(pending)} friske signaler venter, men der er intet gyldigt login ({e}).")
+            maybe_request_login(conn, pending)
+            return
+        db.set_state(conn, LOGIN_NOTICE_KEY, "")  # nulstil — login virker igen
+
     gcfg = guardrails.GuardrailConfig.from_env()
     cfg = Config()
 
@@ -111,16 +179,10 @@ def run_once():
             notify_order_activity("Kunne ikke synkronisere Saxo-konto", str(e))
             _report(f"Advarsel: poll_once fejlede ({e}) — fortsætter med sidst kendte tilstand.")
 
-        max_age = float(os.environ.get("SAXO_SIGNAL_MAX_AGE_HOURS", "36") or 36)
-        pending, stale = split_fresh_signals(
+        pending, _ = split_fresh_signals(
             db.get_pending_signals(conn), datetime.datetime.utcnow(), max_age)
-        for r in stale:
-            db.mark_signal(conn, r["external_reference"], "rejected",
-                           reject_reason=f"Forældet (ældre end {max_age:.0f} timer) — ikke handlet")
-        if stale:
-            _report(f"{len(stale)} forældede signaler afvist (ældre end {max_age:.0f} timer).")
         if not pending:
-            _report("Ingen friske ventende signaler.")
+            _report("Ingen friske ventende signaler efter synkronisering.")
             return
 
         positions_rows = db.load_positions(conn)
