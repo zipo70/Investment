@@ -1,11 +1,12 @@
 name: Saxo keepalive
 
-# Fornyer Saxo-tokenet døgnet rundt, så login fra "første-gangs autorisation"
-# aldrig udløber (SIM-refresh-token lever ca. 1 time). Handler ikke.
+# KUN MANUEL siden dec. 2026 (login-on-demand, se SAXO_INTEGRATION.md).
+# Den faste kørsel hvert 20. min er slået fra: GitHubs cron kan forsinkes
+# over en time, og SIM-refresh-tokenet lever kun ca. 1 time — så kæden
+# knækkede alligevel. Agenten beder nu om login, når der er handler klar.
+# Kan stadig køres manuelt for at forny et levende token.
 
 on:
-  schedule:
-    - cron: "7,27,47 * * * *"
   workflow_dispatch: {}
 
 permissions:

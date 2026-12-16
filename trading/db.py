@@ -94,6 +94,14 @@ CREATE TABLE IF NOT EXISTS order_activity_log (
     kind TEXT NOT NULL,
     detail TEXT NOT NULL
 );
+
+-- Små nøgle/værdi-tilstande mellem kørsler (fx hvornår vi sidst bad
+-- brugeren logge ind — login-on-demand, dec. 2026).
+CREATE TABLE IF NOT EXISTS agent_state (
+    key TEXT PRIMARY KEY,
+    value TEXT,
+    updated_at TEXT NOT NULL
+);
 """
 
 
@@ -254,3 +262,16 @@ def get_ticker_by_uic(conn, uic):
         (uic,),
     ).fetchone()
     return row["yahoo_ticker"] if row else None
+
+
+def get_state(conn, key: str):
+    row = conn.execute("SELECT value FROM agent_state WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else None
+
+
+def set_state(conn, key: str, value: str):
+    conn.execute(
+        "INSERT INTO agent_state (key, value, updated_at) VALUES (?, ?, ?) "
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+        (key, value, _now()),
+    )

@@ -8,12 +8,11 @@ To dele:
      ALDRIG fra en scheduled job (den kan ikke åbne en browser for dig).
      Relevant lige nu, jf. dit svar "har kun oprettet appen, intet token
      endnu".
-  2. Løbende refresh — bruges af alt andet i eksekveringslaget via
-     get_valid_access_token(). Fejler refresh (fx fordi refresh-tokenet
-     er udløbet/tilbagekaldt), STOPPER agenten sig selv
-     (guardrails.activate_kill_switch) og sender en notifikation, i
-     stedet for at fortsætte i en ukendt/uautoriseret tilstand — præcis
-     som krævet i briefen.
+  2. Refresh — bruges af eksekveringslaget via get_valid_access_token().
+     Fejler refresh (fx fordi refresh-tokenet er udløbet), rejses
+     LoginRequired. Siden dec. 2026 (login-on-demand) er det en forventet
+     tilstand: agenten beder brugeren logge ind, når der er handler klar,
+     i stedet for at aktivere kill switch.
 
 Saxo bruger et almindeligt OAuth 2.0 authorization-code-flow. Slå de
 PRÆCISE, aktuelle SIM-endpoints op i Saxos developer-portal (de kan ændre
@@ -32,8 +31,6 @@ import urllib.parse
 import requests
 
 from trading import token_store
-from trading.guardrails import activate_kill_switch
-from notify import notify_order_activity
 
 TOKEN_URL = os.environ.get("SAXO_TOKEN_URL", "https://sim.logonvalidation.net/token")
 AUTH_URL = os.environ.get("SAXO_AUTH_URL", "https://sim.logonvalidation.net/authorize")
@@ -214,27 +211,28 @@ def refresh_access_token(tokens: dict) -> dict:
     return new_tokens
 
 
-def get_valid_access_token() -> str:
-    """Hovedindgang for resten af eksekveringslaget: returnerer et
-    garanteret gyldigt access-token, og refresher stille og roligt hvis
-    det er ved at udløbe.
+class LoginRequired(OAuthError):
+    """Der findes intet brugbart token — et nyt Saxo-login er nødvendigt.
 
-    FEJLER refresh (eller findes der slet intet token endnu), stopper
-    denne funktion agenten selv (kill switch) og sender en notifikation,
-    fremfor at fortsætte med et token der måske allerede er dødt — jf.
-    briefens eksplicitte krav."""
+    Login-on-demand (dec. 2026): dette er en FORVENTET tilstand, ikke en
+    fejl. SIM-refresh-tokenet lever kun ca. 1 time, og vi holder det ikke
+    længere i live døgnet rundt (keepalive-cron var for upålidelig — én
+    forsinket GitHub-kørsel, og tokenet var dødt). Kalderen
+    (run_execution_cycle) beder i stedet brugeren om at logge ind, når der
+    faktisk er handler at udføre. Aktiverer derfor IKKE kill switch."""
+
+
+def get_valid_access_token() -> str:
+    """Returnerer et gyldigt access-token og refresher stille, hvis det er
+    ved at udløbe.
+
+    Findes der intet token, eller kan det ikke fornyes (typisk fordi
+    refresh-tokenet er udløbet), rejses LoginRequired. Ingen kill switch
+    og ingen notifikation her — det afgør kalderen (login-on-demand, se
+    SAXO_INTEGRATION.md)."""
     tokens = token_store.load_tokens()
     if tokens is None:
-        activate_kill_switch(
-            "Intet gemt OAuth-token fundet — kør "
-            "'python -m trading.oauth --authorize' manuelt først."
-        )
-        notify_order_activity(
-            "Eksekvering stoppet — intet token",
-            "Intet OAuth-token fundet. Kør første-gangs-autorisationen manuelt "
-            "fra din egen maskine, fjern derefter trading/state/KILL_SWITCH.",
-        )
-        raise OAuthError("Intet token — første-gangs-autorisation mangler.")
+        raise LoginRequired("Intet gemt Saxo-token — nyt login nødvendigt.")
 
     age = time.time() - tokens.get("obtained_at", 0)
     expires_in = tokens.get("expires_in", 1200)
@@ -245,15 +243,7 @@ def get_valid_access_token() -> str:
         tokens = refresh_access_token(tokens)
         return tokens["access_token"]
     except Exception as e:
-        activate_kill_switch(f"OAuth-refresh fejlede: {e}")
-        notify_order_activity(
-            "Eksekvering stoppet — OAuth-fejl",
-            f"Kunne ikke forny Saxo-tokenet, agenten er stoppet automatisk "
-            f"(kill switch aktiveret).\nFejl: {e}\n\n"
-            "Kør 'python -m trading.oauth --authorize' igen for at "
-            "genautorisere, fjern derefter trading/state/KILL_SWITCH manuelt.",
-        )
-        raise
+        raise LoginRequired(f"Saxo-token kunne ikke fornyes (udløbet?): {e}") from e
 
 
 if __name__ == "__main__":

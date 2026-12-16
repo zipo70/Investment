@@ -17,10 +17,11 @@ Spærrer (jf. brief):
   - max_orders_per_day: største antal ordrer pr. kalenderdag (UTC).
   - kill switch: en fil (trading/state/KILL_SWITCH) ELLER miljøvariabel
     SAXO_KILL_SWITCH=1 — findes den, stopper eksekveringen helt, uanset
-    hvad signalerne siger. Aktiveres automatisk af agenten selv ved en
-    uoprettelig fejl (fx OAuth-refresh der fejler for godt, se
-    oauth.get_valid_access_token()), og kræver et bevidst manuelt skridt
-    at fjerne igen (filen slettes ikke af sig selv).
+    hvad signalerne siger. Siden dec. 2026 (login-on-demand) aktiveres den
+    IKKE længere af et udløbet Saxo-login — det er en forventet tilstand,
+    der i stedet giver en login-anmodning (se run_execution_cycle). Den er
+    nu dit nødstop: opret filen (eller sæt SAXO_KILL_SWITCH=1) for at
+    stoppe alt. Kræver et bevidst manuelt skridt at fjerne igen.
   - notifikation ved AL ordreaktivitet: se notify.notify_order_activity()
     — kaldes for hver eneste beslutning i order_executor.py (også
     afviste/dry-run), ikke kun ved faktisk gennemførte ordrer.
@@ -61,8 +62,7 @@ def kill_switch_active() -> bool:
 
 
 def activate_kill_switch(reason: str):
-    """Kaldes af agenten selv ved en uoprettelig fejl (se
-    oauth.get_valid_access_token()) — stopper al fremtidig eksekvering
+    """Aktiverer nødstoppet — stopper al fremtidig eksekvering
     indtil filen fjernes manuelt. Bevidst: en automatisk gen-aktivering
     ville kunne skjule at noget er reelt galt."""
     KILL_SWITCH_FILE.parent.mkdir(parents=True, exist_ok=True)
