@@ -1,20 +1,20 @@
-# Top 10 — 2026-12-18 11:36 UTC
+# Top 10 — 2026-12-21 13:31 UTC
 
-Univers: 79 · data-fejl: 1 · uden optrend: 37 · shortlist: 10
+Univers: 79 · data-fejl: 1 · uden optrend: 34 · shortlist: 10
 
 Model A · næste rebalancering: 2027-01-21 · i dag rebalanceringsdag: False
 
 | # | Ticker | Navn | Model A | Momentum 6-1 | Komposit (info) | GEICO | Kurs | Stop −15 % | Regnskab |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | GMAB.CO | Genmab A/S | KØB | 103.2% | 56.1 | 50.2 | 3661.0 | 3111.85 (-15.0%) | 2027-02-10 |
-| 2 | SAP.DE | SAP SE                        I | KØB | 41.4% | 66.5 | 79.4 | 185.64 | 157.79 (-15.0%) | 2027-01-28 |
-| 3 | MA | Mastercard Incorporated | KØB | 32.3% | 76.2 | 47.6 | 645.77 | 548.9 (-15.0%) | 2027-01-28 |
-| 4 | COLO-B.CO | Coloplast B A/S | KØB | 30.6% | 50.8 | 74.4 | 466.7 | 396.7 (-15.0%) | 2027-02-09 |
-| 5 | V | Visa Inc. | KØB | 27.8% | 78.0 | 52.2 | 423.64 | 360.09 (-15.0%) | 2027-01-26 |
-| 6 | IBN | ICICI Bank Limited | HOLD | 25.6% | 80.0 | 54.0 | 37.09 | 31.53 (-15.0%) | 2027-01-14 |
-| 7 | CVX | Chevron Corporation | HOLD | 25.6% | 68.2 | 69.8 | 196.74 | 167.23 (-15.0%) | 2027-01-29 |
-| 8 | KO | Coca-Cola Company (The) | HOLD | 25.2% | 66.5 | 59.8 | 92.79 | 78.87 (-15.0%) | 2027-02-09 |
-| 9 | JNJ | Johnson & Johnson | HOLD | 22.6% | 55.6 | 49.6 | 252.92 | 214.98 (-15.0%) | 2027-01-26 |
-| 10 | SHEL.L | SHELL PLC ORD EUR0.07 | HOLD | 21.3% | 65.9 | 67.1 | 3645.0 | 3098.25 (-15.0%) | 2027-02-04 |
+| 1 | GMAB.CO | Genmab A/S | KØB | 103.8% | 56.1 | 50.3 | 3652.0 | 3104.2 (-15.0%) | 2027-02-10 |
+| 2 | MSFT | Microsoft Corporation | KØB | 38.6% | 73.6 | 58.0 | 452.15 | 384.33 (-15.0%) | 2027-01-27 |
+| 3 | SAP.DE | SAP SE                        I | KØB | 35.9% | 68.6 | 78.8 | 189.84 | 161.36 (-15.0%) | 2027-01-28 |
+| 4 | MA | Mastercard Incorporated | KØB | 33.3% | 76.9 | 47.2 | 654.8 | 556.58 (-15.0%) | 2027-01-28 |
+| 5 | COLO-B.CO | Coloplast B A/S | KØB | 29.7% | 50.8 | 74.4 | 468.7 | 398.4 (-15.0%) | 2027-02-09 |
+| 6 | V | Visa Inc. | HOLD | 27.6% | 78.0 | 51.9 | 428.21 | 363.98 (-15.0%) | 2027-01-26 |
+| 7 | EQNR.OL | EQUINOR | HOLD | 26.4% | 54.8 | 78.5 | 379.4 | 322.49 (-15.0%) | 2027-02-02 |
+| 8 | MAERSK-B.CO | A.P. Møller - Mærsk B A/S | HOLD | 25.2% | 49.9 | 67.2 | 21600.0 | 18360.0 (-15.0%) | 2027-02-11 |
+| 9 | KO | Coca-Cola Company (The) | HOLD | 24.1% | 66.1 | 59.6 | 93.38 | 79.37 (-15.0%) | 2027-02-09 |
+| 10 | IBN | ICICI Bank Limited | HOLD | 23.3% | 64.2 | 54.3 | 36.87 | 31.34 (-15.0%) | 2027-01-14 |
 
 Research-værktøj, ikke finansiel rådgivning.
